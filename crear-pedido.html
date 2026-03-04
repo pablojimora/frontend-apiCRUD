@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Admin - Crear Pedido</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Tienda</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Módulos
+            </div>
+
+            <!-- Nav Item - Productos -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
+                    aria-expanded="false" aria-controls="collapseProductos">
+                    <i class="fas fa-fw fa-box"></i>
+                    <span>Productos</span>
+                </a>
+                <div id="collapseProductos" class="collapse" aria-labelledby="headingProductos" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-pro.html">Ver Productos</a>
+                        <a class="collapse-item" href="crear-pro.html">Crear Productos</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Clientes -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="false" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-clientes.html">Ver Clientes</a>
+                        <a class="collapse-item" href="crear-cliente.html">Crear Clientes</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Pedidos -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePedidos"
+                    aria-expanded="true" aria-controls="collapsePedidos">
+                    <i class="fas fa-fw fa-shopping-cart"></i>
+                    <span>Pedidos</span>
+                </a>
+                <div id="collapsePedidos" class="collapse show" aria-labelledby="headingPedidos" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-pedidos.html">Ver Pedidos</a>
+                        <a class="collapse-item active" href="crear-pedido.html">Crear Pedidos</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Usuarios -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsuarios"
+                    aria-expanded="false" aria-controls="collapseUsuarios">
+                    <i class="fas fa-fw fa-user-tie"></i>
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseUsuarios" class="collapse" aria-labelledby="headingUsuarios" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-usuarios.html">Ver Usuarios</a>
+                        <a class="collapse-item" href="crear-usuario.html">Crear Usuarios</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <!-- Topbar Search -->
+                    <form
+                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
+                                aria-label="Search" aria-describedby="basic-addon2">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+
+                        <!-- Nav Item - Search Dropdown (Visible Only XS) -->
+                        <li class="nav-item dropdown no-arrow d-sm-none">
+                            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-search fa-fw"></i>
+                            </a>
+                        </li>
+
+                        <!-- Nav Item - Alerts -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-bell fa-fw"></i>
+                                <span class="badge badge-danger badge-counter">3+</span>
+                            </a>
+                        </li>
+
+                        <!-- Nav Item - Messages -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-envelope fa-fw"></i>
+                                <span class="badge badge-danger badge-counter">7</span>
+                            </a>
+                        </li>
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
+                                <img class="img-profile rounded-circle"
+                                    src="img/undraw_profile.svg">
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Crear Pedido</h1>
+                        <a href="listado-pedidos.html" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+                            <i class="fas fa-list fa-sm text-white-50"></i> Listado </a>
+                    </div>
+
+                    <!-- Content Row -->
+                    <div class="row">
+                        <!-- Contenedor de mensajes -->
+                        <div id="contenedor-mensajes" class="col-12 mb-3"></div>
+
+                        <div class="col-12">
+                            <!-- Sección 1: Datos del Pedido -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5>Datos del Pedido</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="formulario-pedido">
+                                        <div class="row">
+                                            <!-- Cliente select -->
+                                            <div class="col-md-6 form-group">
+                                                <label for="id_cliente" class="form-label">Cliente *</label>
+                                                <select id="id_cliente" class="form-control" required>
+                                                    <option value="">Seleccionar Cliente</option>
+                                                </select>
+                                                <small class="form-text text-muted">Campo requerido</small>
+                                            </div>
+
+                                            <!-- Método de pago select -->
+                                            <div class="col-md-6 form-group">
+                                                <label for="metodo_pago" class="form-label">Método de Pago *</label>
+                                                <select id="metodo_pago" class="form-control" required>
+                                                    <option value="">Seleccionar Método de Pago</option>
+                                                    <option value="contra-entrega">Contra Entrega</option>
+                                                    <option value="efectivo">Efectivo</option>
+                                                    <option value="pse">PSE</option>
+                                                    <option value="tarjeta">Tarjeta de Crédito</option>
+                                                    <option value="transferencia">Transferencia</option>
+                                                    <option value="nequi">Nequi</option>
+                                                </select>
+                                                <small class="form-text text-muted">Campo requerido</small>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Sección 2: Productos del Pedido -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5>Productos del Pedido</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-8">
+                                            <label for="producto-select" class="form-label">Seleccionar Producto</label>
+                                            <select id="producto-select" class="form-control">
+                                                <option value="">Elige un producto</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label for="cantidad-input" class="form-label">Cantidad</label>
+                                            <input type="number" id="cantidad-input" class="form-control" min="1" value="1" />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>&nbsp;</label>
+                                            <button type="button" class="btn btn-success btn-block" onclick="agregarProductoAlCarrito()">
+                                                <i class="fas fa-plus"></i> Agregar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <table class="table table-bordered" id="tabla-carrito">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Producto</th>
+                                                <th>Precio</th>
+                                                <th>Cantidad</th>
+                                                <th>Subtotal</th>
+                                                <th>Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="carrito-body">
+                                           
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Sección 3: Totales -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5>Cálculo de Total</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="descuento" class="form-label">Descuento ($)</label>
+                                                <input type="number" id="descuento" class="form-control" value="0" min="0" step="0.01" onchange="actualizarTotal()" />
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="aumento" class="form-label">Aumento/Envío ($)</label>
+                                                <input type="number" id="aumento" class="form-control" value="0" min="0" step="0.01" onchange="actualizarTotal()" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="alert alert-info" role="alert">
+                                                <h6>Subtotal: <span id="subtotal-pedido">$0</span></h6>
+                                                <h6>Descuento: -<span id="descuento-display">$0</span></h6>
+                                                <h6>Aumento/Envío: +<span id="aumento-display">$0</span></h6>
+                                                <hr />
+                                                <h5><strong>Total a Pagar: <span id="total-pedido">$0</span></strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-lg btn-block" form="formulario-pedido" id="btn-crear-pedido">
+                                        <i class="fas fa-save"></i> Crear Pedido
+                                    </button>
+                                    <a href="listado-pedidos.html" class="btn btn-secondary btn-lg btn-block mt-2">
+                                        <i class="fas fa-list"></i> Ver Listado
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Tienda de Comidas 2026</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <!-- Custom API functions for pedidos -->
+    <script src="js/pedidos.js"></script>
+
+    <!-- Script para gestionar creación de pedidos -->
+    <script>
+        let productosDisponibles = [];
+        let clientesDisponibles = [];
+        let carritoProductos = [];
+
+        /**
+         * Cargar clientes y productos al iniciar
+         */
+        async function cargarDatosIniciales() {
+            clientesDisponibles = await obtenerClientesParaPedido();
+            productosDisponibles = await obtenerProductosParaPedido();
+
+            // Llenar dropdown de clientes
+            const selectClientes = document.getElementById('id_cliente');
+            clientesDisponibles.forEach(cliente => {
+                const option = document.createElement('option');
+                option.value = cliente.id_cliente;
+                option.textContent = `${cliente.nombre} ${cliente.apellido}`;
+                selectClientes.appendChild(option);
+            });
+
+            // Llenar dropdown de productos
+            const selectProductos = document.getElementById('producto-select');
+            productosDisponibles.forEach(producto => {
+                const option = document.createElement('option');
+                option.value = producto.id;
+                option.textContent = `${producto.nombre} - ${formatearMoneda(producto.precio)}`;
+                selectProductos.appendChild(option);
+            });
+        }
+
+        /**
+         * Agregar producto al carrito
+         */
+        function agregarProductoAlCarrito() {
+            const productoId = document.getElementById('producto-select').value;
+            const cantidad = parseInt(document.getElementById('cantidad-input').value);
+
+            if (!productoId) {
+                mostrarMensajeLocal('Por favor selecciona un producto', 'error');
+                return;
+            }
+
+            if (cantidad <= 0) {
+                mostrarMensajeLocal('La cantidad debe ser mayor a 0', 'error');
+                return;
+            }
+
+            const producto = productosDisponibles.find(p => p.id === parseInt(productoId));
+            if (!producto) {
+                mostrarMensajeLocal('Producto no encontrado', 'error');
+                return;
+            }
+
+            // Convertir precio a número
+            const precioNumerico = parseFloat(producto.precio) || 0;
+            const subtotalNumerico = precioNumerico * cantidad;
+
+            console.log('Agregando producto al carrito:', {
+                id_producto: producto.id,
+                nombre: producto.nombre,
+                precio: precioNumerico,
+                cantidad: cantidad,
+                subtotal: subtotalNumerico
+            });
+
+            // Verificar si el producto ya está en el carrito
+            const itemExistente = carritoProductos.find(item => item.id_producto === parseInt(productoId));
+            if (itemExistente) {
+                itemExistente.cantidad += cantidad;
+                itemExistente.subtotal = parseFloat(itemExistente.precio) * itemExistente.cantidad;
+            } else {
+                carritoProductos.push({
+                    id_producto: parseInt(productoId),
+                    nombre: producto.nombre,
+                    precio: precioNumerico,
+                    cantidad: cantidad,
+                    subtotal: subtotalNumerico
+                });
+            }
+
+            console.log('Carrito actual:', carritoProductos);
+
+            // Limpiar inputs
+            document.getElementById('producto-select').value = '';
+            document.getElementById('cantidad-input').value = '1';
+
+            // Actualizar tabla y total
+            mostrarCarrito();
+            actualizarTotal();
+        }
+
+        /**
+         * Mostrar carrito en la tabla
+         */
+        function mostrarCarrito() {
+            const carritoBody = document.getElementById('carrito-body');
+            carritoBody.innerHTML = '';
+
+            if (carritoProductos.length === 0) {
+                carritoBody.innerHTML = '<tr><td colspan="5" class="text-center">No hay productos en el carrito</td></tr>';
+                return;
+            }
+
+            carritoProductos.forEach((item, index) => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${item.nombre}</td>
+                    <td>${formatearMoneda(item.precio)}</td>
+                    <td>
+                        <input type="number" class="form-control form-control-sm" min="1" value="${item.cantidad}" 
+                               onchange="actualizarCantidad(${index}, this.value)">
+                    </td>
+                    <td>${formatearMoneda(item.subtotal)}</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="eliminarDelCarrito(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                carritoBody.appendChild(fila);
+            });
+        }
+
+        /**
+         * Actualizar cantidad de producto en el carrito
+         */
+        function actualizarCantidad(index, nuevaCantidad) {
+            nuevaCantidad = parseInt(nuevaCantidad);
+
+            if (nuevaCantidad <= 0) {
+                eliminarDelCarrito(index);
+                return;
+            }
+
+            const precioNumerico = parseFloat(carritoProductos[index].precio) || 0;
+            carritoProductos[index].cantidad = nuevaCantidad;
+            carritoProductos[index].subtotal = precioNumerico * nuevaCantidad;
+
+            console.log('Cantidad actualizada para:', carritoProductos[index].nombre, 'nuevo subtotal:', carritoProductos[index].subtotal);
+
+            mostrarCarrito();
+            actualizarTotal();
+        }
+
+        /**
+         * Eliminar producto del carrito
+         */
+        function eliminarDelCarrito(index) {
+            carritoProductos.splice(index, 1);
+            mostrarCarrito();
+            actualizarTotal();
+        }
+
+        /**
+         * Actualizar total del pedido
+         */
+        function actualizarTotal() {
+            // Calcular subtotal - Asegurarse de que son números
+            let subtotal = 0;
+            carritoProductos.forEach(item => {
+                const itemSubtotal = parseFloat(item.subtotal) || 0;
+                subtotal += itemSubtotal;
+            });
+
+            const descuento = parseFloat(document.getElementById('descuento').value) || 0;
+            const aumento = parseFloat(document.getElementById('aumento').value) || 0;
+            const total = Math.max(0, subtotal - descuento + aumento);
+
+            console.log('Actualizando total - Subtotal:', subtotal, 'Descuento:', descuento, 'Aumento:', aumento, 'Total:', total);
+
+            // Mostrar valores
+            document.getElementById('subtotal-pedido').textContent = formatearMoneda(subtotal);
+            document.getElementById('descuento-display').textContent = formatearMoneda(descuento);
+            document.getElementById('aumento-display').textContent = formatearMoneda(aumento);
+            document.getElementById('total-pedido').textContent = formatearMoneda(total);
+        }
+
+        /**
+         * Manejar envío del formulario
+         */
+        async function manejarEnvioFormulario(e) {
+            e.preventDefault();
+
+            const idCliente = document.getElementById('id_cliente').value;
+            const metodoPago = document.getElementById('metodo_pago').value;
+            const descuento = parseFloat(document.getElementById('descuento').value) || 0;
+            const aumento = parseFloat(document.getElementById('aumento').value) || 0;
+
+            if (!idCliente) {
+                mostrarMensajeLocal('Por favor selecciona un cliente', 'error');
+                return;
+            }
+
+            if (!metodoPago) {
+                mostrarMensajeLocal('Por favor selecciona un método de pago', 'error');
+                return;
+            }
+
+            if (carritoProductos.length === 0) {
+                mostrarMensajeLocal('Por favor agrega al menos un producto al carrito', 'error');
+                return;
+            }
+
+            // Calcular subtotal - ASEGURARSE de que todos los valores sean números
+            let subtotal = 0;
+            carritoProductos.forEach(item => {
+                const itemSubtotal = parseFloat(item.subtotal) || 0;
+                console.log('Item subtotal:', item.nombre, '=', itemSubtotal, 'tipo:', typeof itemSubtotal);
+                subtotal += itemSubtotal;
+            });
+            
+            const total = Math.max(0, subtotal - descuento + aumento);
+
+            console.log('=== RESUMEN DEL CÁLCULO DEL TOTAL ===');
+            console.log('Carrito completo:', carritoProductos);
+            console.log('- Subtotal calculado:', subtotal, 'tipo:', typeof subtotal);
+            console.log('- Descuento:', descuento);
+            console.log('- Aumento:', aumento);
+            console.log('- Total final:', total, 'tipo:', typeof total);
+            console.log('=====================================');
+
+            // Preparar datos del pedido
+            const datosPedido = {
+                id_cliente: parseInt(idCliente),
+                metodo_pago: metodoPago,
+                estado: 'pendiente',
+                total: total,
+                descuento: descuento,
+                aumento: aumento,
+                productos: carritoProductos.map(item => ({
+                    id_producto: parseInt(item.id_producto),
+                    precio: parseFloat(item.precio),
+                    cantidad: parseInt(item.cantidad),
+                    subtotal: parseFloat(item.subtotal)
+                }))
+            };
+
+            console.log('Datos del pedido a enviar al backend:', datosPedido);
+
+            const resultado = await crearPedido(datosPedido);
+            if (resultado) {
+                // Redirigir después de 2 segundos
+                setTimeout(() => {
+                    window.location.href = 'listado-pedidos.html';
+                }, 1500);
+            }
+        }
+
+        /**
+         * Mostrar mensaje local
+         */
+        function mostrarMensajeLocal(mensaje, tipo = 'success') {
+            const contenedor = document.getElementById('contenedor-mensajes');
+            const alerta = document.createElement('div');
+            const claseName = tipo === 'success' ? 'alert-success' : 'alert-danger';
+            
+            alerta.className = `alert ${claseName} alert-dismissible fade show`;
+            alerta.setAttribute('role', 'alert');
+            alerta.innerHTML = `
+                ${mensaje}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            contenedor.appendChild(alerta);
+
+            setTimeout(() => {
+                alerta.remove();
+            }, 5000);
+        }
+
+        /**
+         * Event Listeners
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarDatosIniciales();
+
+            // Envío del formulario
+            const formulario = document.getElementById('formulario-pedido');
+            if (formulario) {
+                formulario.addEventListener('submit', manejarEnvioFormulario);
+            }
+
+            // Tecla Enter en cantidad para agregar producto
+            const cantidadInput = document.getElementById('cantidad-input');
+            if (cantidadInput) {
+                cantidadInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        agregarProductoAlCarrito();
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

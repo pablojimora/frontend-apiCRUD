@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Crear Usuario - Tienda de Comidas</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" type="text/css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Tienda</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span></a>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Módulos
+            </div>
+
+            <!-- Nav Item - Productos -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
+                    aria-expanded="false" aria-controls="collapseProductos">
+                    <i class="fas fa-fw fa-box"></i>
+                    <span>Productos</span>
+                </a>
+                <div id="collapseProductos" class="collapse" aria-labelledby="headingProductos" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-pro.html">Ver Productos</a>
+                        <a class="collapse-item" href="crear-pro.html">Crear Productos</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Clientes -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClientes"
+                    aria-expanded="false" aria-controls="collapseClientes">
+                    <i class="fas fa-fw fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div id="collapseClientes" class="collapse" aria-labelledby="headingClientes" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-clientes.html">Ver Clientes</a>
+                        <a class="collapse-item" href="crear-cliente.html">Crear Clientes</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Pedidos -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePedidos"
+                    aria-expanded="false" aria-controls="collapsePedidos">
+                    <i class="fas fa-fw fa-shopping-cart"></i>
+                    <span>Pedidos</span>
+                </a>
+                <div id="collapsePedidos" class="collapse" aria-labelledby="headingPedidos" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-pedidos.html">Ver Pedidos</a>
+                        <a class="collapse-item" href="crear-pedido.html">Crear Pedidos</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Usuarios -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUsuarios"
+                    aria-expanded="true" aria-controls="collapseUsuarios">
+                    <i class="fas fa-fw fa-user-tie"></i>
+                    <span>Usuarios</span>
+                </a>
+                <div id="collapseUsuarios" class="collapse show" aria-labelledby="headingUsuarios" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Acciones:</h6>
+                        <a class="collapse-item" href="listado-usuarios.html">Ver Usuarios</a>
+                        <a class="collapse-item active" href="crear-usuario.html">Crear Usuarios</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <!-- Topbar Search -->
+                    <form
+                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
+                                aria-label="Search" aria-describedby="basic-addon2">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+
+                        <!-- Nav Item - Search Dropdown (Visible Only XS) -->
+                        <li class="nav-item dropdown no-arrow d-sm-none">
+                            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-search fa-fw"></i>
+                            </a>
+                        </li>
+
+                        <!-- Nav Item - Alerts -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="alertsDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-bell fa-fw"></i>
+                                <span class="badge badge-danger badge-counter">3+</span>
+                            </a>
+                        </li>
+
+                        <!-- Nav Item - Messages -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <a class="nav-link dropdown-toggle" href="#" id="messagesDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-envelope fa-fw"></i>
+                                <span class="badge badge-danger badge-counter">7</span>
+                            </a>
+                        </li>
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
+                                <img class="img-profile rounded-circle"
+                                    src="img/undraw_profile.svg">
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+
+                    <!-- Page Heading -->
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800" id="titulo-pagina">Crear Usuario</h1>
+                    <a href="listado-usuarios.html" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+                        <i class="fas fa-list fa-sm text-white-50"></i> Listado </a>
+                </div>
+
+                <!-- Contenedor para mensajes -->
+                <div id="contenedor-mensajes"></div>
+
+                <!-- Content Row -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3">
+                                <h6 class="m-0 font-weight-bold text-primary" id="titulo-formulario">Crear Usuario</h6>
+                            </div>
+                            <div class="card-body">
+                                <form id="formulario-usuario">
+                                    <input type="hidden" id="usuario-id">
+
+                                    <!-- Usuario input -->
+                                    <div class="form-group">
+                                        <label for="usuario-nombre" class="form-label">Usuario <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" id="usuario-nombre" class="form-control"
+                                            placeholder="Ingresa el nombre de usuario" required />
+                                        <small class="form-text text-muted">Nombre único para identificar al
+                                            usuario</small>
+                                    </div>
+
+                                    <!-- Rol select -->
+                                    <div class="form-group">
+                                        <label for="usuario-rol" class="form-label">Rol <span
+                                                class="text-danger">*</span></label>
+                                        <select id="usuario-rol" class="form-control" required>
+                                            <option value="">Selecciona un rol</option>
+                                            <option value="administrador">Administrador</option>
+                                            <option value="vendedor">Vendedor</option>
+                                            <option value="cajero">Cajero</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Contraseña input -->
+                                    <div class="form-group">
+                                        <label for="usuario-contrasena" class="form-label">Contraseña <span
+                                                class="text-danger">*</span></label>
+                                        <input type="password" id="usuario-contrasena" class="form-control"
+                                            placeholder="Mínimo 6 caracteres" required />
+                                        <small class="form-text text-muted">Mínimo 6 caracteres</small>
+                                        <div id="validacion-contrasena" class="invalid-feedback" style="display: none; color: #dc3545;">
+                                            <small><i class="fas fa-exclamation-circle"></i> La contraseña debe tener al menos 6 caracteres</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Confirmar contraseña input -->
+                                    <div class="form-group">
+                                        <label for="usuario-confirmar-contrasena" class="form-label">Confirmar Contraseña <span
+                                                class="text-danger">*</span></label>
+                                        <input type="password" id="usuario-confirmar-contrasena" class="form-control"
+                                            placeholder="Repite la contraseña" required />
+                                        <div id="validacion-coincidir" class="invalid-feedback" style="display: none; color: #dc3545;">
+                                            <small><i class="fas fa-exclamation-circle"></i> Las contraseñas no coinciden</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones -->
+                                    <div class="form-group d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary" id="btn-guardar">
+                                            <i class="fas fa-save"></i> Guardar Usuario
+                                        </button>
+                                        <a href="listado-usuarios.html" class="btn btn-secondary">
+                                            <i class="fas fa-times"></i> Cancelar
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Tienda de Comidas 2026</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JavaScript-->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core plugin JavaScript-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+    <!-- Custom scripts for all pages-->
+    <script src="js/sb-admin-2.min.js"></script>
+
+    <!-- Custom API functions for usuarios -->
+    <script src="js/usuarios.js"></script>
+
+    <!-- Script para gestionar creación y edición de usuarios -->
+    <script>
+        let usuarioEditando = null;
+
+        /**
+         * Obtener parámetro de URL
+         */
+        function obtenerParametroURL(param) {
+            const url = new URLSearchParams(window.location.search);
+            return url.get(param);
+        }
+
+        /**
+         * Validar y guardar usuario
+         */
+        async function guardarUsuario(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('usuario-id').value;
+            const usuario = document.getElementById('usuario-nombre').value.trim();
+            const rol = document.getElementById('usuario-rol').value;
+            const contrasena = document.getElementById('usuario-contrasena').value;
+            const confirmarContrasena = document.getElementById('usuario-confirmar-contrasena').value;
+
+            console.log('Validando formulario - ID:', id, 'Usuario:', usuario, 'Rol:', rol);
+
+            // Validar campos requeridos
+            if (!usuario || !rol) {
+                mostrarMensaje('Por favor completa todos los campos requeridos', 'error');
+                return;
+            }
+
+            // Validar contraseña solo si se está creando o si se ingresó una nueva
+            if (!id || (id && contrasena)) {
+                // Validar que ambas contraseñas se completaron
+                if (!contrasena || !confirmarContrasena) {
+                    mostrarMensaje('Por favor completa ambos campos de contraseña', 'error');
+                    return;
+                }
+
+                // Validar que las contraseñas tengan al menos 6 caracteres
+                if (contrasena.length < 6) {
+                    document.getElementById('validacion-contrasena').style.display = 'block';
+                    mostrarMensaje('La contraseña debe tener al menos 6 caracteres', 'error');
+                    return;
+                }
+
+                // Validar que las contraseñas coincidan
+                if (contrasena !== confirmarContrasena) {
+                    document.getElementById('validacion-coincidir').style.display = 'block';
+                    mostrarMensaje('Las contraseñas no coinciden', 'error');
+                    return;
+                }
+
+                // Limpiar mensajes de validación si todo es correcto
+                document.getElementById('validacion-contrasena').style.display = 'none';
+                document.getElementById('validacion-coincidir').style.display = 'none';
+            }
+
+            // Preparar datos a enviar
+            const datosUsuario = {
+                usuario: usuario,
+                rol: rol
+            };
+
+            // Agregar contraseña si se está creando o si se cambió
+            if (!id || (id && contrasena)) {
+                datosUsuario.contrasena = contrasena;
+            }
+
+            console.log('Guardando usuario:', datosUsuario);
+
+            try {
+                let resultado;
+
+                if (id) {
+                    // Actualizar usuario existente
+                    console.log('Actualizando usuario con ID:', id);
+                    resultado = await actualizarUsuario(id, datosUsuario);
+                } else {
+                    // Crear nuevo usuario
+                    console.log('Creando nuevo usuario');
+                    resultado = await crearUsuario(datosUsuario);
+                }
+
+                if (resultado) {
+                    mostrarMensaje(id ? 'Usuario actualizado exitosamente' : 'Usuario creado exitosamente', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'listado-usuarios.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                console.error('Error al guardar usuario:', error);
+                mostrarMensaje('Error al guardar el usuario', 'error');
+            }
+        }
+
+        /**
+         * Cargar datos del usuario si se está editando
+         */
+        async function cargarUsuarioParaEditar(id) {
+            console.log('Cargando usuario para editar con ID:', id);
+
+            try {
+                const usuarios = await obtenerUsuarios();
+                const usuario = usuarios.find(u => {
+                    const usuarioId = u.id_usuario || u.id;
+                    return String(usuarioId) === String(id);
+                });
+
+                if (usuario) {
+                    console.log('Usuario encontrado para editar:', usuario);
+                    usuarioEditando = usuario;
+
+                    // Cambiar título
+                    document.getElementById('titulo-pagina').textContent = 'Editar Usuario';
+                    document.getElementById('titulo-formulario').textContent = 'Editar Usuario';
+                    document.getElementById('btn-guardar').innerHTML = '<i class="fas fa-sync"></i> Actualizar Usuario';
+
+                    // Rellenar campos
+                    const usuarioId = usuario.id_usuario || usuario.id;
+                    document.getElementById('usuario-id').value = usuarioId;
+                    document.getElementById('usuario-nombre').value = usuario.usuario;
+                    document.getElementById('usuario-rol').value = usuario.rol;
+
+                    // En modo edición, los campos de contraseña son opcionales
+                    document.getElementById('usuario-contrasena').removeAttribute('required');
+                    document.getElementById('usuario-confirmar-contrasena').removeAttribute('required');
+
+                    // Cambiar label de contraseña
+                    const labelContrasena = document.querySelector('label[for="usuario-contrasena"]');
+                    labelContrasena.innerHTML = 'Contraseña <span class="text-muted">(dejar en blanco para no cambiar)</span>';
+                } else {
+                    console.error('Usuario no encontrado con ID:', id);
+                    mostrarMensaje('Usuario no encontrado', 'error');
+                }
+            } catch (error) {
+                console.error('Error al cargar usuario:', error);
+                mostrarMensaje('Error al cargar los datos del usuario', 'error');
+            }
+        }
+
+        /**
+         * Mostrar mensaje
+         */
+        function mostrarMensaje(mensaje, tipo = 'success') {
+            const contenedor = document.getElementById('contenedor-mensajes');
+            const alerta = document.createElement('div');
+            const className = tipo === 'success' ? 'alert-success' : 'alert-danger';
+
+            alerta.className = `alert ${className} alert-dismissible fade show`;
+            alerta.setAttribute('role', 'alert');
+            alerta.innerHTML = `
+                ${mensaje}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            `;
+
+            contenedor.appendChild(alerta);
+
+            setTimeout(() => {
+                if (alerta.parentNode) {
+                    alerta.remove();
+                }
+            }, 5000);
+        }
+
+        /**
+         * Event Listeners
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const formulario = document.getElementById('formulario-usuario');
+            const inputContrasena = document.getElementById('usuario-contrasena');
+            const inputConfirmar = document.getElementById('usuario-confirmar-contrasena');
+
+            // Formulario submit
+            formulario.addEventListener('submit', guardarUsuario);
+
+            // Validar contraseña en tiempo real
+            inputContrasena.addEventListener('input', () => {
+                const validacionDiv = document.getElementById('validacion-contrasena');
+                if (inputContrasena.value && inputContrasena.value.length < 6) {
+                    validacionDiv.style.display = 'block';
+                } else {
+                    validacionDiv.style.display = 'none';
+                }
+            });
+
+            // Validar coincidencia de contraseñas
+            inputConfirmar.addEventListener('input', () => {
+                const validacionDiv = document.getElementById('validacion-coincidir');
+                if (inputContrasena.value && inputConfirmar.value && inputContrasena.value !== inputConfirmar.value) {
+                    validacionDiv.style.display = 'block';
+                } else {
+                    validacionDiv.style.display = 'none';
+                }
+            });
+
+            // Verificar si se está editando
+            const idParametro = obtenerParametroURL('id');
+            if (idParametro) {
+                cargarUsuarioParaEditar(idParametro);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
